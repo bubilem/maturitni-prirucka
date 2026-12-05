@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maturitní vývojářská příručka (Offline)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Cpath d='M11 11L6 16l5 5M21 11l5 5-5 5M18 8l-4 16' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Horní pevná lišta -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Skrýt nebo zobrazit navigaci" title="Skrýt / zobrazit panel (B)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+      <a href="#home" class="brand-link" id="brand-link">
+        <span class="brand-logo" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">Maturitní příručka</span>
+      </a>
+      <span class="topbar-breadcrumb" id="topbar-breadcrumb" aria-label="Aktuální umístění"></span>
+    </div>
+
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="search-trigger" aria-label="Otevřít vyhledávání (Ctrl+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-trigger-text">Hledat příkaz nebo téma…</span>
+        <kbd class="search-trigger-kbd">Ctrl+K</kbd>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Přepnout světlý nebo tmavý režim" title="Přepnout barevný režim">
+        <span id="theme-icon-wrap" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- Levý navigační panel -->
+  <aside class="sidebar" id="sidebar" aria-label="Hlavní navigace">
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Dynamicky generováno v app.js -->
+    </nav>
+    <div
+      class="sidebar-resizer"
+      id="sidebar-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Změnit šířku levého panelu"
+      title="Tažením změňte šířku panelu (dvojklik = výchozí)"
+    ></div>
+  </aside>
+
+  <!-- Hlavní pracovní plocha + pravý panel záložek -->
+  <div class="workspace-shell" id="workspace-shell">
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="content-container" id="content-root">
+        <noscript>
+          <div class="empty-state">
+            <h1>JavaScript je vypnutý</h1>
+            <p>Pro zobrazení a vyhledávání v offline příručce povolte JavaScript v prohlížeči.</p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <aside class="right-panel" id="right-panel" aria-label="Připnuté záložky a historie" hidden>
+      <!-- Dynamicky generováno v app.js -->
+    </aside>
+  </div>
+
+  <!-- Command Palette – modální vyhledávání (Ctrl+K / /) -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Vyhledávání v příručce" hidden>
+    <div class="search-modal-backdrop" id="search-modal-backdrop"></div>
+    <div class="search-dialog">
+      <div class="search-dialog-head">
+        <svg class="search-dialog-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-dialog-input"
+          placeholder="Hledat příkaz, téma nebo chybu (i bez diakritiky)…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Hledat v příručce"
+        >
+        <button type="button" class="search-clear" id="search-clear" aria-label="Vymazat dotaz" hidden>&times;</button>
+        <button type="button" class="search-esc-btn" id="search-close-btn" title="Zavřít (Esc)">Esc</button>
+      </div>
+
+      <div class="search-scope-bar" id="search-scope" hidden>
+        <button type="button" class="scope-pill active" data-scope="all">Všechny jazyky</button>
+        <button type="button" class="scope-pill" data-scope="current" id="scope-current-btn">Jen aktuální</button>
+      </div>
+
+      <div class="search-dialog-body" id="search-results-body">
+        <!-- Výsledky vyhledávání -->
+      </div>
+
+      <div class="search-dialog-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> výběr</span>
+        <span><kbd>Enter</kbd> otevřít</span>
+        <span><kbd>Esc</kbd> zavřít</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tlačítko Zpět nahoru -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Zpět na začátek stránky" title="Zpět nahoru" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Datové moduly (všech 10 kategorií, zero-fetch pro běh přes file://) -->
+  <script src="data/html.js"></script>
+  <script src="data/css.js"></script>
+  <script src="data/js.js"></script>
+  <script src="data/php.js"></script>
+  <script src="data/python.js"></script>
+  <script src="data/oop.js"></script>
+  <script src="data/sql.js"></script>
+  <script src="data/markdown.js"></script>
+  <script src="data/linux.js"></script>
+  <script src="data/slovnik.js"></script>
+
+  <!-- Logika aplikace -->
+  <script src="app.js"></script>
+</body>
+</html>
