@@ -7,7 +7,8 @@ window.MANUAL_DATA.nastroje = {
   badge: 'TOOLS',
   order: 11,
   color: '#0891b2',
-  shortDesc: 'Offline vývojářské nástroje: HTML entity, výběr barev + WCAG kontrast, JSON formátovač, px/rem, Lorem Ipsum, enkodér a Regex.',
+  gradient: 'linear-gradient(135deg, #06b6d4, #6366f1)',
+  shortDesc: 'Offline vývojářské nástroje: HTML entity, výběr barev + WCAG kontrast, JSON formátovač, px/rem, Lorem Ipsum, enkodér, Regex a SVG Playground.',
   tools: [
     {
       id: 'html-entity',
@@ -50,6 +51,12 @@ window.MANUAL_DATA.nastroje = {
       title: 'Tester regulárních výrazů (Regex)',
       summary: 'Ověření regulárního výrazu (např. HTML pattern, JS/PHP/Python) na testovacím textu.',
       keywords: ['regex', 'regularni vyraz', 'pattern', 'test', 'validace', 'shoda']
+    },
+    {
+      id: 'svg-playground',
+      title: 'SVG Playground (živý náhled a tvary)',
+      summary: 'Živé kreslení SVG kódu na souřadnicové mřížce, vkládání tvarů, kopírování i stažení .svg.',
+      keywords: ['svg', 'playground', 'editor', 'vektor', 'ikona', 'logo', 'viewbox', 'stahnout', 'nahled']
     }
   ],
   entities: [

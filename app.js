@@ -275,7 +275,7 @@
   function highlightCode(code, lang) {
     const text = String(code == null ? '' : code);
     const key = String(lang || 'text').toLowerCase();
-    const rule = SYNTAX_RULES[key];
+    const rule = SYNTAX_RULES[key === 'svg' ? 'html' : key];
     if (!rule) return escapeHtml(text);
 
     const re = new RegExp(rule.regex.source, rule.regex.flags);
@@ -333,7 +333,7 @@
           techId: tech.id,
           techName: tech.name,
           techBadge: tech.badge || tech.name,
-          techColor: tech.color || '#4f46e5',
+          techColor: tech.gradient || tech.color || '#f59e0b',
           sectionId: 'slovnik',
           sectionTitle: entry.category || 'Slovník',
           item: {
@@ -361,7 +361,7 @@
           techId: tech.id,
           techName: tech.name,
           techBadge: tech.badge || tech.name,
-          techColor: tech.color || '#0891b2',
+          techColor: tech.gradient || tech.color || '#0891b2',
           sectionId: 'nastroje',
           sectionTitle: 'Offline nástroje',
           item: {
@@ -636,7 +636,7 @@
           '">' +
           '<span class="nav-tech-left">' +
           '<span class="tech-dot" style="background:' +
-          escapeHtml(tech.color || '#4f46e5') +
+          escapeHtml(tech.gradient || tech.color || '#f59e0b') +
           '"></span>' +
           '<span>' +
           escapeHtml(tech.name) +
@@ -669,7 +669,7 @@
         '">' +
         '<span class="nav-tech-left">' +
         '<span class="tech-dot" style="background:' +
-        escapeHtml(tech.color || '#0284c7') +
+        escapeHtml(tech.gradient || tech.color || '#0284c7') +
         '"></span>' +
         '<span>' +
         escapeHtml(tech.name) +
@@ -841,7 +841,7 @@
         '<a href="#' +
         escapeHtml(tech.id) +
         '" class="tech-card" style="--card-accent:' +
-        escapeHtml(tech.color || '#0284c7') +
+        escapeHtml(tech.gradient || tech.color || '#0284c7') +
         '">' +
         '<div class="tech-card-head">' +
         '<h2>' +
@@ -1183,7 +1183,7 @@
     html += '<div>';
     html +=
       '<h1><span class="tech-dot" style="width:11px;height:11px;background:' +
-      escapeHtml(tech.color || '#4f46e5') +
+      escapeHtml(tech.gradient || tech.color || '#f59e0b') +
       '"></span>' +
       escapeHtml(tech.name) +
       '</h1>';

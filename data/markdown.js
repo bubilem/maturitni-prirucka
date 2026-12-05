@@ -5,7 +5,7 @@ window.MANUAL_DATA.markdown = {
   name: 'Markdown',
   badge: 'MD',
   order: 7,
-  color: '#475569',
+  color: '#64748b',
   shortDesc: 'Čistá syntaxe pro maturitní dokumentaci README.md: nadpisy, seznamy, kód a tabulky.',
   sections: [
     {

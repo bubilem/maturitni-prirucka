@@ -6,7 +6,8 @@ window.MANUAL_DATA.slovnik = {
   name: 'IT / DEV Slovník',
   badge: 'A–Z',
   order: 10,
-  color: '#4f46e5',
+  color: '#f59e0b',
+  gradient: 'linear-gradient(135deg, #f59e0b, #ec4899)',
   shortDesc: 'Abecední slovník důležitých vývojářských pojmů, zkratek a principů, které se mohou objevit v zadání.',
   terms: [
     // A
@@ -610,6 +611,14 @@ window.MANUAL_DATA.slovnik = {
       category: 'Databáze',
       desc: 'Lehká relační databáze uložená v jediném lokálním souboru (`.db`) bez nutnosti běžícího databázového serveru – v Pythonu vestavěná (`sqlite3`).',
       link: '#python/sqlite3-databaze'
+    },
+    {
+      id: 'svg',
+      term: 'SVG',
+      full: 'Scalable Vector Graphics',
+      category: 'Web',
+      desc: 'XML formát pro vektorovou grafiku (ikony, loga, schémata), která zůstává dokonale ostrá při jakémkoliv zvětšení a lze ji stylovat přes CSS.',
+      link: '#svg'
     },
     {
       id: 'syntax-vs-runtime',

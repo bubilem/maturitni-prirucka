@@ -94,7 +94,7 @@
     html += '<div>';
     html +=
       '<h1><span class="tech-dot" style="width:11px;height:11px;background:' +
-      escapeHtml(tech.color || '#0891b2') +
+      escapeHtml(tech.gradient || tech.color || '#0891b2') +
       '"></span>' +
       escapeHtml(tech.name) +
       '</h1>';
@@ -242,6 +242,41 @@
       <div id="t-re-preview" class="regex-preview mono"></div>
     `, escapeHtml);
 
+    // 8. SVG Playground
+    html += renderToolWrapper(tools[7], `
+      <div class="tool-toolbar">
+        <div class="tool-btn-group">
+          <button type="button" class="tool-btn small" data-svg-add="rect">+ Obdélník</button>
+          <button type="button" class="tool-btn small" data-svg-add="circle">+ Kruh</button>
+          <button type="button" class="tool-btn small" data-svg-add="line">+ Čára</button>
+          <button type="button" class="tool-btn small" data-svg-add="polygon">+ Trojúhelník</button>
+          <button type="button" class="tool-btn small" data-svg-add="text">+ Text</button>
+        </div>
+        <div class="tool-btn-group">
+          <label class="tool-check"><input type="checkbox" id="t-svg-grid" checked> Mřížka</label>
+          <button type="button" class="tool-btn" id="t-svg-copy">Kopírovat SVG</button>
+          <button type="button" class="tool-btn primary" id="t-svg-download">Stáhnout .svg</button>
+        </div>
+      </div>
+      <div class="tool-presets-bar">
+        <span class="tool-presets-label">Šablony:</span>
+        <button type="button" class="tool-preset-chip" data-svg-tpl="badge">Odznak</button>
+        <button type="button" class="tool-preset-chip" data-svg-tpl="arrow">Šipka</button>
+        <button type="button" class="tool-preset-chip" data-svg-tpl="check">Fajfka</button>
+        <button type="button" class="tool-preset-chip" data-svg-tpl="empty">Prázdné plátno</button>
+      </div>
+      <div class="svg-pg-grid">
+        <textarea id="t-svg-code" class="tool-textarea mono" rows="10" spellcheck="false"></textarea>
+        <div class="svg-pg-stage show-grid" id="t-svg-stage">
+          <span class="svg-axis svg-axis-tl">0,0</span>
+          <span class="svg-axis svg-axis-tr">100,0</span>
+          <span class="svg-axis svg-axis-bl">0,100</span>
+          <div class="svg-pg-preview" id="t-svg-preview"></div>
+        </div>
+      </div>
+      <div id="t-svg-status" class="tool-status" hidden></div>
+    `, escapeHtml);
+
     container.innerHTML = html;
 
     // Inicializace jednotlivých nástrojů
@@ -252,6 +287,7 @@
     initLoremTool(loremParagraphs, { copyToClipboard, flashBtn });
     initEncoderTool({ copyToClipboard, flashBtn });
     initRegexTool({ escapeHtml });
+    initSvgPlayground({ copyToClipboard, flashBtn });
 
     if (targetToolId) {
       const targetEl = document.getElementById('card-' + targetToolId);
@@ -776,6 +812,132 @@
     });
 
     run();
+  }
+
+  /* --- 8. SVG Playground --- */
+  function initSvgPlayground({ copyToClipboard, flashBtn }) {
+    const codeEl = document.getElementById('t-svg-code');
+    const stageEl = document.getElementById('t-svg-stage');
+    const previewEl = document.getElementById('t-svg-preview');
+    const gridEl = document.getElementById('t-svg-grid');
+    const statusEl = document.getElementById('t-svg-status');
+    const copyBtn = document.getElementById('t-svg-copy');
+    const dlBtn = document.getElementById('t-svg-download');
+    if (!codeEl) return;
+
+    const templates = {
+      badge: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  <rect x="8" y="8" width="84" height="84" rx="18" fill="#0284c7" />\n  <circle cx="50" cy="50" r="24" fill="none" stroke="#ffffff" stroke-width="6" />\n  <circle cx="50" cy="50" r="7" fill="#ffffff" />\n</svg>`,
+      arrow: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  <path d="M 18 50 L 78 50 M 54 26 L 78 50 L 54 74" fill="none" stroke="#0284c7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />\n</svg>`,
+      check: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="42" fill="#16a34a" />\n  <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />\n</svg>`,
+      empty: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  \n</svg>`
+    };
+
+    const snippets = {
+      rect: '  <rect x="20" y="20" width="60" height="40" rx="6" fill="#0284c7" />',
+      circle: '  <circle cx="50" cy="50" r="22" fill="#16a34a" />',
+      line: '  <line x1="15" y1="85" x2="85" y2="85" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />',
+      polygon: '  <polygon points="50,15 82,78 18,78" fill="#d97706" />',
+      text: '  <text x="50" y="56" fill="#0f172a" font-size="20" font-family="sans-serif" font-weight="700" text-anchor="middle">SVG</text>'
+    };
+
+    function sanitizeSvg(raw) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(raw, 'image/svg+xml');
+      const parseErr = doc.querySelector('parsererror');
+      if (parseErr) {
+        return { error: 'Neplatná XML/SVG syntaxe (zkontrolujte uzavření tagů a uvozovky).' };
+      }
+      const root = doc.documentElement;
+      if (!root || root.tagName.toLowerCase() !== 'svg') {
+        return { error: 'Kořenový prvek musí být <svg ...>.' };
+      }
+      doc.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+      doc.querySelectorAll('*').forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+          if (/^on/i.test(attr.name) || /javascript:/i.test(attr.value)) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return { svg: new XMLSerializer().serializeToString(root) };
+    }
+
+    function renderPreview() {
+      const raw = codeEl.value.trim();
+      if (!raw) {
+        previewEl.innerHTML = '';
+        statusEl.hidden = true;
+        return;
+      }
+      const res = sanitizeSvg(raw);
+      if (res.error) {
+        statusEl.hidden = false;
+        statusEl.className = 'tool-status err';
+        statusEl.textContent = '✕ ' + res.error;
+        return;
+      }
+      statusEl.hidden = true;
+      previewEl.innerHTML = res.svg;
+    }
+
+    codeEl.value = templates.badge;
+    renderPreview();
+
+    codeEl.addEventListener('input', renderPreview);
+
+    gridEl.addEventListener('change', () => {
+      stageEl.classList.toggle('show-grid', gridEl.checked);
+    });
+
+    document.querySelectorAll('[data-svg-tpl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-svg-tpl');
+        if (templates[key]) {
+          codeEl.value = templates[key];
+          renderPreview();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-svg-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-svg-add');
+        const snippet = snippets[key];
+        if (!snippet) return;
+        const current = codeEl.value;
+        const closeIdx = current.lastIndexOf('</svg>');
+        if (closeIdx !== -1) {
+          codeEl.value =
+            current.slice(0, closeIdx).replace(/\s*$/, '\n') +
+            snippet +
+            '\n' +
+            current.slice(closeIdx);
+        } else {
+          codeEl.value = current + '\n' + snippet;
+        }
+        renderPreview();
+      });
+    });
+
+    copyBtn.addEventListener('click', () => {
+      if (!codeEl.value.trim()) return;
+      copyToClipboard(codeEl.value).then(() => flashBtn(copyBtn));
+    });
+
+    dlBtn.addEventListener('click', () => {
+      const content = codeEl.value.trim();
+      if (!content) return;
+      const blob = new Blob([content], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'obrazek.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      flashBtn(dlBtn, 'Staženo ✓');
+    });
   }
 
   window.MANUAL_TOOLS = { render };

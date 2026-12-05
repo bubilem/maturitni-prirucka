@@ -2444,6 +2444,72 @@ body.sidebar-collapsed .workspace-shell {
   line-height: 1.6;
 }
 
+/* 8. SVG Playground */
+.svg-pg-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 760px) {
+  .svg-pg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.svg-pg-stage {
+  position: relative;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.svg-pg-stage.show-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.svg-axis {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.svg-pg-stage.show-grid .svg-axis {
+  opacity: 0.85;
+}
+
+.svg-axis-tl { top: 4px; left: 6px; }
+.svg-axis-tr { top: 4px; right: 6px; }
+.svg-axis-bl { bottom: 4px; left: 6px; }
+
+.svg-pg-preview {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-pg-preview svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* ==========================================================================
    Responzivita & split-screen vedle VS Code
    ========================================================================== */

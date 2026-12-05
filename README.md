@@ -24,21 +24,22 @@ https://bubilem.github.io/maturitni-prirucka/
 
 ---
 
-## Obsah příručky (11 kategorií)
+## Obsah příručky (12 kategorií)
 
 | # | Kategorie | Soubor | Obsah |
 |---|---|---|---|
 | 1 | **HTML** | `data/html.js` | Anatomie značky, kostra HTML5, sémantika, formuláře, validace, tabulky, kompletní přehled 41 značek s odkazy |
-| 2 | **CSS** | `data/css.js` | Anatomie pravidla, typografie, vizuální Box Model a Flexbox, CSS Grid, `@media`, pozicování, jednotky a barvy |
-| 3 | **JavaScript / Node.js** | `data/js.js` | 10 karet základní syntaxe (vč. Node.js CLI, `fs`, `switch`), metody polí, DOM, události + tahák, `Date`, `localStorage`, `fetch()` |
-| 4 | **PHP 8** | `data/php.js` | 10 karet základní syntaxe (`php -S`, CLI, `switch`, `mb_*`, soubory/JSON), `$_SESSION`, XSS/PRG, PDO MySQL, `DateTime`, hesla, `isset`/`empty` |
-| 5 | **Python 3** | `data/python.js` | 10 karet základní syntaxe (`python3`, aritmetika, f-stringy, `with open` TXT/CSV/JSON), kolekce, OOP, výjimky, `datetime`, SQLite3 |
-| 6 | **OOP** | `data/oop.js` | Obecné vysvětlení OOP (třída, konstruktor, gettery/settery, dědičnost, polymorfismus, kompozice, abstrakce, magické metody) s přepínatelnými ukázkami **Python / PHP / JS** |
-| 7 | **SQL** | `data/sql.js` | DDL vs. DML, datové typy, integritní omezení, `CREATE`/`ALTER`/`DROP`, cizí klíče, CRUD, `SELECT`, agregace, textové/datumové funkce, `JOIN`, pořadí klauzulí |
-| 8 | **Markdown** | `data/markdown.js` | Nadpisy, formátování, seznamy, odkazy, obrázky, bloky kódu, tabulky a časté chyby pro tvorbu `README.md` |
-| 9 | **Linux CLI** | `data/linux.js` | Orientace (`pwd`, `ls`, `cd`), správa souborů (`cp`, `mv`, `rm`, `mkdir`), `cat`/`grep`/`find`, `zip`/`unzip`/`tar`, `chmod`, lokální servery, VS Code zkratky |
-| 10 | **IT / DEV Slovník** | `data/slovnik.js` | 92 abecedně seřazených vývojářských pojmů a zkratek (`CRUD`, `DRY`, `SEO`, `WCAG`, `W3C`, `URL`, `XSS`, `PDO`…) s okamžitou filtrací a odkazy do příručky |
-| 11 | **Nástroje** | `data/nastroje.js`, `tools.js` | 7 offline nástrojů: HTML entity, Color Picker + WCAG kontrast, JSON validátor/formátovač, `px ↔ rem`, Lorem Ipsum, HTML/URL enkodér a Regex tester |
+| 2 | **CSS** | `data/css.js` | Anatomie pravidla, typografie, vizuální Box Model a Flexbox, CSS Grid, animace, `@media`, pozicování, jednotky a barvy |
+| 3 | **SVG** | `data/svg.js` | Kostra `<svg>` a `viewBox`, geometrické tvary, `fill`/`stroke`/`currentColor`, cesty `<path>`, `<g>`, `<text>` a stylování v CSS |
+| 4 | **JavaScript / Node.js** | `data/js.js` | 10 karet základní syntaxe (vč. Node.js CLI, `fs`, `switch`), metody polí, DOM, události + tahák, `Date`, `localStorage`, `fetch()` |
+| 5 | **PHP 8** | `data/php.js` | 10 karet základní syntaxe (`php -S`, CLI, `switch`, `mb_*`, soubory/JSON), `$_SESSION`, XSS/PRG, PDO MySQL, `DateTime`, hesla, `isset`/`empty` |
+| 6 | **Python 3** | `data/python.js` | 10 karet základní syntaxe (`python3`, aritmetika, f-stringy, `with open` TXT/CSV/JSON), kolekce, OOP, výjimky, `datetime`, SQLite3 |
+| 7 | **OOP** | `data/oop.js` | Obecné vysvětlení OOP (třída, konstruktor, gettery/settery, dědičnost, polymorfismus, kompozice, abstrakce, magické metody) s přepínatelnými ukázkami **Python / PHP / JS** |
+| 8 | **SQL** | `data/sql.js` | DDL vs. DML, datové typy, integritní omezení, `CREATE`/`ALTER`/`DROP`, cizí klíče, CRUD, `SELECT`, agregace, textové/datumové funkce, `JOIN`, pořadí klauzulí |
+| 9 | **Markdown** | `data/markdown.js` | Nadpisy, formátování, seznamy, odkazy, obrázky, bloky kódu, tabulky a časté chyby pro tvorbu `README.md` |
+| 10 | **Linux CLI** | `data/linux.js` | Orientace (`pwd`, `ls`, `cd`), správa souborů (`cp`, `mv`, `rm`, `mkdir`), `cat`/`grep`/`find`, `zip`/`unzip`/`tar`, `chmod`, lokální servery, VS Code zkratky |
+| 11 | **IT / DEV Slovník** | `data/slovnik.js` | 93 abecedně seřazených vývojářských pojmů a zkratek (`CRUD`, `DRY`, `SEO`, `SVG`, `WCAG`, `W3C`, `URL`, `XSS`, `PDO`…) s okamžitou filtrací a odkazy do příručky |
+| 12 | **Nástroje** | `data/nastroje.js`, `tools.js` | 8 offline nástrojů: HTML entity, Color Picker + WCAG kontrast, JSON validátor/formátovač, `px ↔ rem`, Lorem Ipsum, HTML/URL enkodér, Regex tester a SVG Playground |
 
 ---
 
@@ -65,6 +66,7 @@ maturitni-prirucka/
 └── data/
     ├── html.js
     ├── css.js
+    ├── svg.js
     ├── js.js
     ├── php.js
     ├── python.js
