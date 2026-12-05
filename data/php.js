@@ -214,7 +214,7 @@ $nacteno = file_exists($cesta)
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Formuláře, PDO a bezpečnost',
       items: [
         {
           id: 'superglobalni-pole',

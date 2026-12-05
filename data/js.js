@@ -222,7 +222,7 @@ document.querySelector('#soubor').addEventListener('change', async (e) => {
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Práce s DOM, události a data',
       items: [
         {
           id: 'metody-poli',

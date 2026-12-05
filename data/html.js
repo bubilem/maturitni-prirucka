@@ -129,7 +129,7 @@ window.MANUAL_DATA.html = {
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Formuláře, validace a tabulky',
       items: [
         {
           id: 'formular-a-vstupy',

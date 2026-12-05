@@ -194,7 +194,7 @@ with open("vystup.json", "w", encoding="utf-8") as f:
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Kolekce, OOP, výjimky a SQLite3',
       items: [
         {
           id: 'datove-struktury',

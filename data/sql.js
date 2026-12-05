@@ -159,7 +159,7 @@ WHERE id = 1;`,
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Dotazy SELECT, agregace a JOIN',
       items: [
         {
           id: 'select-zaklad',

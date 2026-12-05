@@ -55,7 +55,7 @@ rm -r docasna_slozka          # smazání složky i s obsahem`,
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Práce se soubory, archivy a servery',
       items: [
         {
           id: 'cteni-souboru-cli',

@@ -246,7 +246,7 @@ console.log(Uzivatel.jePlatnyEmail('a@b.cz')); // true`
     },
     {
       id: 'bloky',
-      title: '2. Pokročilé OOP koncepty (atomické bloky)',
+      title: '2. Pokročilé OOP koncepty',
       items: [
         {
           id: 'dedicnost',

@@ -60,7 +60,7 @@ Spusťte soubor \`index.html\` nebo příkaz \`python3 main.py\`.`,
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Odkazy, kód, tabulky a citace',
       items: [
         {
           id: 'odkazy-obrazky-md',

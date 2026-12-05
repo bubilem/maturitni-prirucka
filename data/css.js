@@ -160,7 +160,7 @@ tr:nth-child(even) {
     },
     {
       id: 'bloky',
-      title: '2. Práce s daty a rozhraním (atomické bloky)',
+      title: '2. Layout, responzivita a animace',
       items: [
         {
           id: 'flexbox',
@@ -225,6 +225,43 @@ tr:nth-child(even) {
 }`,
           lang: 'css',
           warning: 'Aby `@media` správně fungovala, musí mít HTML v `<head>` tag `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.'
+        },
+        {
+          id: 'animace',
+          title: 'Animace a plynulé přechody (transition, transform, @keyframes)',
+          summary: 'Jemné přechody při najetí myší, posuny/zvětšení a vlastní klíčové snímky.',
+          keywords: ['animace', 'animation', 'transition', 'transform', 'keyframes', 'scale', 'translate', 'rotate', 'prechod', 'hover'],
+          explanation: 'Pro jednoduchou reakci na změnu stavu (např. `:hover`) použijte **`transition`**. Pro samostatnou nebo opakovanou animaci definujte kroky v **`@keyframes`** a připojte je vlastností **`animation`**.',
+          code: `/* 1) Plynulý přechod při najetí myší */
+.tlacitko {
+  background: #0284c7;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tlacitko:hover {
+  background: #0369a1;
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* 2) Vlastní animace přes @keyframes */
+@keyframes objeveni {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.karta {
+  animation: objeveni 0.35s ease-out forwards;
+}`,
+          lang: 'css',
+          table: {
+            headers: ['Vlastnost / Pravidlo', 'Příklad', 'Význam'],
+            rows: [
+              ['`transition`', '`transform 0.2s ease`', 'Plynulý přechod při změně vlastnosti (např. `:hover`)'],
+              ['`transform`', '`translateY(-4px)`, `scale(1.05)`, `rotate(45deg)`', 'Posun, zvětšení nebo otočení bez posunu okolních prvků'],
+              ['`@keyframes`', '`0% { ... } 100% { ... }`', 'Definice jednotlivých fází animace'],
+              ['`animation`', '`nazev 1s ease infinite`', 'Spuštění animace (délka, průběh, opakování `infinite`)']
+            ]
+          },
+          tip: 'Pro plynulý chod animujte přednostně `transform` a `opacity` místo `width`, `height` nebo `top/left`.'
         },
         {
           id: 'pozicovani',
