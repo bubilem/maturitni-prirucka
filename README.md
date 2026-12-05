@@ -24,7 +24,7 @@ https://bubilem.github.io/maturitni-prirucka/
 
 ---
 
-## Obsah příručky (10 kategorií)
+## Obsah příručky (11 kategorií)
 
 | # | Kategorie | Soubor | Obsah |
 |---|---|---|---|
@@ -38,6 +38,7 @@ https://bubilem.github.io/maturitni-prirucka/
 | 8 | **Markdown** | `data/markdown.js` | Nadpisy, formátování, seznamy, odkazy, obrázky, bloky kódu, tabulky a časté chyby pro tvorbu `README.md` |
 | 9 | **Linux CLI** | `data/linux.js` | Orientace (`pwd`, `ls`, `cd`), správa souborů (`cp`, `mv`, `rm`, `mkdir`), `cat`/`grep`/`find`, `zip`/`unzip`/`tar`, `chmod`, lokální servery, VS Code zkratky |
 | 10 | **IT / DEV Slovník** | `data/slovnik.js` | 92 abecedně seřazených vývojářských pojmů a zkratek (`CRUD`, `DRY`, `SEO`, `WCAG`, `W3C`, `URL`, `XSS`, `PDO`…) s okamžitou filtrací a odkazy do příručky |
+| 11 | **Nástroje** | `data/nastroje.js`, `tools.js` | 7 offline nástrojů: HTML entity, Color Picker + WCAG kontrast, JSON validátor/formátovač, `px ↔ rem`, Lorem Ipsum, HTML/URL enkodér a Regex tester |
 
 ---
 
@@ -56,6 +57,7 @@ maturitni-prirucka/
 ├── index.html          # Hlavní vstupní bod aplikace
 ├── style.css           # Styly (světlý/tmavý režim, layout, responzivita, tisk)
 ├── app.js              # Navigace, scroll-spy, vyhledávání, záložky, highlighter
+├── tools.js            # Logika 7 interaktivních offline nástrojů
 ├── .nojekyll           # Vypíná zpracování Jekyllem na GitHub Pages
 ├── .gitignore
 ├── LICENSE             # MIT licence
@@ -70,7 +72,8 @@ maturitni-prirucka/
     ├── sql.js
     ├── markdown.js
     ├── linux.js
-    └── slovnik.js
+    ├── slovnik.js
+    └── nastroje.js
 ```
 
 ## Úprava nebo přidání obsahu

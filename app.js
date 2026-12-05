@@ -353,6 +353,34 @@
       continue;
     }
 
+    if (tech.type === 'tools' && Array.isArray(tech.tools)) {
+      for (const tool of tech.tools) {
+        totalCount++;
+        flatItems.push({
+          key: tech.id + '/' + tool.id,
+          techId: tech.id,
+          techName: tech.name,
+          techBadge: tech.badge || tech.name,
+          techColor: tech.color || '#0891b2',
+          sectionId: 'nastroje',
+          sectionTitle: 'Offline nástroje',
+          item: {
+            id: tool.id,
+            title: tool.title,
+            summary: tool.summary,
+            explanation: tool.summary,
+            keywords: tool.keywords || []
+          },
+          _normTitle: normalizeText(tool.title),
+          _normKeywords: normalizeText((tool.keywords || []).join(' ')),
+          _normSummary: normalizeText(tool.summary || ''),
+          _normExtra: ''
+        });
+      }
+      tech._itemCount = totalCount;
+      continue;
+    }
+
     for (const section of tech.sections || []) {
       for (const item of section.items || []) {
         totalCount++;
@@ -652,22 +680,39 @@
       html += '</div>';
 
       html += '<ul class="nav-sublist">';
-      for (const section of tech.sections || []) {
-        html += '<li class="nav-section-label">' + escapeHtml(section.title) + '</li>';
-        for (const item of section.items || []) {
+      if (tech.type === 'tools' && Array.isArray(tech.tools)) {
+        for (const tool of tech.tools) {
           const activeId = state.activeVisibleItemId || state.currentItemId;
-          const isItemActive =
-            state.currentTechId === tech.id && activeId === item.id;
+          const isItemActive = state.currentTechId === tech.id && activeId === tool.id;
           html +=
             '<li><a href="#' +
-            escapeHtml(tech.id + '/' + item.id) +
+            escapeHtml(tech.id + '/' + tool.id) +
             '" class="nav-item-link' +
             (isItemActive ? ' active' : '') +
             '" data-nav-item="' +
-            escapeHtml(tech.id + '/' + item.id) +
+            escapeHtml(tech.id + '/' + tool.id) +
             '">' +
-            escapeHtml(item.title) +
+            escapeHtml(tool.title) +
             '</a></li>';
+        }
+      } else {
+        for (const section of tech.sections || []) {
+          html += '<li class="nav-section-label">' + escapeHtml(section.title) + '</li>';
+          for (const item of section.items || []) {
+            const activeId = state.activeVisibleItemId || state.currentItemId;
+            const isItemActive =
+              state.currentTechId === tech.id && activeId === item.id;
+            html +=
+              '<li><a href="#' +
+              escapeHtml(tech.id + '/' + item.id) +
+              '" class="nav-item-link' +
+              (isItemActive ? ' active' : '') +
+              '" data-nav-item="' +
+              escapeHtml(tech.id + '/' + item.id) +
+              '">' +
+              escapeHtml(item.title) +
+              '</a></li>';
+          }
         }
       }
       html += '</ul></div>';
@@ -812,7 +857,9 @@
         '<div class="tech-card-meta">' +
         (tech.type === 'glossary'
           ? tech._itemCount + ' pojmů a zkratek · A–Z'
-          : tech._itemCount + ' karet · ' + (tech.sections ? tech.sections.length : 0) + ' sekce') +
+          : tech.type === 'tools'
+            ? tech._itemCount + ' interaktivních nástrojů'
+            : tech._itemCount + ' karet · ' + (tech.sections ? tech.sections.length : 0) + ' sekce') +
         '</div></a>';
     }
     html += '</div>';
@@ -833,6 +880,18 @@
 
     if (tech.type === 'glossary') {
       renderGlossary(tech, targetItemId);
+      return;
+    }
+
+    if (tech.type === 'tools' && window.MANUAL_TOOLS) {
+      elBreadcrumb.textContent = tech.name;
+      renderRightPanel();
+      window.MANUAL_TOOLS.render(elContent, tech, targetItemId, {
+        escapeHtml,
+        normalizeText,
+        copyToClipboard
+      });
+      if (!targetItemId) updateScrollSpy(true);
       return;
     }
 
